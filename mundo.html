@@ -364,6 +364,7 @@ addEventListener('resize',resize);resize();
 
 Promise.all(texPromises).then(texs=>{
   buildFrames(texs);
+  window.__dbg={camera,frames,look};
   const ld=$('loading');setTimeout(()=>{ld.style.opacity='0';setTimeout(()=>ld.remove(),600)},350);
   requestAnimationFrame(frame);
 });
