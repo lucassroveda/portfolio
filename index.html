@@ -165,6 +165,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
 .car-btns button:hover{border-color:var(--ink)}
 .case.single .carousel{max-width:520px}
 .case.single .mosaic{display:block}
+
+.video-vert{max-width:340px}
+.video-vert video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;box-shadow:0 0 0 1px var(--rule);display:block}
 </style>
 </head>
 <body>
@@ -227,6 +230,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
   <div class="tabs" role="tablist" aria-label="Tipos de trabalho">
     <button class="tab" role="tab" id="tab-projetos" aria-controls="painel-projetos" aria-selected="true">Projetos</button>
     <button class="tab" role="tab" id="tab-posts" aria-controls="painel-posts" aria-selected="false" tabindex="-1">Posts e carrosséis</button>
+    <button class="tab" role="tab" id="tab-videos" aria-controls="painel-videos" aria-selected="false" tabindex="-1">Vídeos</button>
   </div>
   <div class="panel" id="painel-projetos" role="tabpanel" aria-labelledby="tab-projetos">
 
@@ -312,6 +316,26 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
             <div class="car-dots"></div>
             <div class="car-btns"><button type="button" data-dir="-1" aria-label="Tela anterior">&larr;</button><button type="button" data-dir="1" aria-label="Próxima tela">&rarr;</button></div>
           </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="panel" id="painel-videos" role="tabpanel" aria-labelledby="tab-videos" hidden>
+    <!-- CASE: VIDEO SAIA LATERAL VW METEOR -->
+    <article class="case single" id="video-saia-meteor">
+      <div class="brief">
+        <h3>Saia Lateral VW Meteor</h3>
+        <p class="sub">Vídeo de lançamento de produto da Rodoplast, 14 segundos, em formato vertical.</p>
+        <dl>
+          <dt>Entrega</dt>
+          <dd>Vídeo vertical para Reels e Stories, no padrão visual dos lançamentos.</dd>
+        </dl>
+        <p class="credit">Rodoplast</p>
+      </div>
+      <div class="mosaic">
+        <div class="video-vert">
+          <video controls playsinline preload="none" poster="videos/saia-lateral-vw-meteor-capa.jpg" aria-label="Vídeo de lançamento da Saia Lateral VW Meteor"><source src="videos/saia-lateral-vw-meteor.mp4" type="video/mp4"></video>
         </div>
       </div>
     </article>
