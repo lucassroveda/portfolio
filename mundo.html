@@ -263,7 +263,7 @@ function buildFrames(texs){
     ring.rotation.x=Math.PI/2;ring.position.set(p.x,p.y+0.15,p.z);scene.add(ring);
     const beam=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,16,24,1,true),new THREE.MeshBasicMaterial({color:0xf2a91a,transparent:true,opacity:0.12,side:THREE.DoubleSide,depthWrite:false}));
     beam.position.set(p.x,p.y+8,p.z);scene.add(beam);
-    frames.push({g,pic,back,side,right,center:new THREE.Vector3(base.x,cy,base.z),y0:cy,ring,i});
+    frames.push({g,pic,back,side,right,p:p.clone(),center:new THREE.Vector3(base.x,cy,base.z),y0:cy,ring,i});
   });
 }
 
@@ -332,10 +332,12 @@ function frame(now){
   camP.addScaledVector(rightV,pmx*1.2);camP.y-=pmy*0.5;
   if(dw){
     const f=frames[dw.i];
-    camP.addScaledVector(rightV,-f.side*1.8*d);
-    const target=tmpV.copy(f.center).addScaledVector(rightV,-f.side*2.4);
+    const dc=new THREE.Vector3(f.p.x-f.right.x*f.side*1.8,f.p.y+2.7,f.p.z-f.right.z*f.side*1.8);
+    camP.lerp(dc,d);
+    const target=new THREE.Vector3().copy(f.center).addScaledVector(f.right,-f.side*2.6);
     lookT.lerp(target,d);
   }
+  window.__dbg&&(window.__dbg.state={t,d,dwi:dw?dw.i:-1,sCur});
   if(first){camera.position.copy(camP);look.copy(lookT);first=false}
   camera.position.lerp(camP,Math.min(1,dt*8));
   look.lerp(lookT,Math.min(1,dt*6));
