@@ -147,6 +147,7 @@ footer{padding:20px;text-align:center;font-size:12px;color:var(--dim)}
 <script>
 (function(){
 var BR='Parte das mais de 30 identidades criadas pela Rush Digital.';
+function boardb(name,tag,file){return {name:name,tag:tag,desc:'Identidade visual completa, criada na Rush Digital.',facts:[],credit:'Projeto Rush Digital',slides:[{src:'images/'+file,alt:'Identidade visual de '+name+', '+tag,cap:name}]}}
 function brand(name,tag,file,alt){return {name:name,tag:tag,desc:BR,facts:[],credit:'Projeto Rush Digital',slides:[{src:'images/'+file,alt:alt,cover:true}]}}
 var EXPO=['expodireto-1-src.jpg|Estande da Rodoplast na Expodireto, com pórtico vermelho em curva','expodireto-2-src.jpg|Banner da linha náutica com a assinatura #SomosÁgua','expodireto-3-src.jpg|Banner da linha agro com a assinatura #SomosTerra','expodireto-4-src.jpg|Visitantes observando o barco exposto','expodireto-6-src.jpg|Atendimento no balcão','expodireto-7-src.jpg|Totem com o R da Rodoplast','expodireto-8-src.jpg|Painel do balcão com o R da marca','expodireto-9-src.jpg|Visitante tocando o barco da linha náutica','expodireto-10-src.jpg|Visitantes testando refrigeradores portáteis','expodireto-11-src.jpg|Campanha antes da feira','expodireto-12-src.jpg|Render do projeto','expodireto-13-src.jpg|Planta técnica do estande'].map(function(s){var a=s.split('|');return {src:'images/'+a[0],alt:a[1],cap:a[1]}});
 var SECTIONS=[
@@ -162,7 +163,16 @@ var SECTIONS=[
    facts:[['Ideia','A primeira tela anuncia a peça, o caminhão compatível e o código. A segunda mostra a peça instalada e os dados técnicos: material, processo e fixação.'],['Entrega','Carrossel de duas telas no padrão visual dos lançamentos.']],credit:'Rodoplast',
    slides:[{src:'images/spoiler-new-axor-1-lancamento.jpg',alt:'Tela 1: lançamento do CJ Spoiler compatível com Mercedes-Benz New Axor 2025 em diante, código 014043',cap:'Tela 1 de 2'},{src:'images/spoiler-new-axor-2-detalhes.jpg',alt:'Tela 2: detalhes com a peça instalada, material ABS, termoformagem e suportes com pintura epóxi preta',cap:'Tela 2 de 2'}]}]},
  {id:'marca',eyebrow:'02 Marca',wm:'Marca',intro:'Onde ela ganha nome e identidade.',works:[
-  brand('Gisa Caieron','Advocacia','marca-gisa-caieron.jpg','Logotipo da Gisa Caieron Advocacia'),
+  boardb('Gisa Caieron','Advocacia','id-gisa-caieron-id.jpg'),
+  boardb('Marjórie Minuzzo','Advocacia e consultoria jurídica','id-marjorie-minuzzo.jpg'),
+  boardb('Caroline Machado','Ginecologia e obstetrícia','id-caroline-machado.jpg'),
+  boardb('Rush Digital','Agência de marketing','id-rush-digital.jpg'),
+  boardb('Anna Caroline Almeida','Cirurgiã-dentista','id-anna-caroline-almeida.jpg'),
+  boardb('Rafaela Athayde','Beauty','id-rafaela-athayde.jpg'),
+  boardb('Escola da Bola','Treinamento de futebol','id-escola-da-bola.jpg'),
+  boardb('Querência do Assador','Boutique de carnes','id-querencia-do-assador.jpg'),
+  boardb('SLR','Energias renováveis','id-slr-energias.jpg'),
+  boardb('Sureña','Mates de qualidade','id-surena.jpg'),
   brand('Bortolon','Sistemas construtivos','marca-bortolon.jpg','Logotipo da Bortolon Sistemas Construtivos'),
   brand('Vivaz','Reabilitação e performance','marca-vivaz.jpg','Logotipo da Vivaz Reabilitação e Performance'),
   brand('Multimarcas Vanin','Revenda de veículos','marca-vanin.jpg','Logotipo da Multimarcas Vanin'),
