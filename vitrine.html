@@ -169,19 +169,19 @@ footer{padding:20px;text-align:center;font-size:12px;color:var(--dim)}
 var BR='Parte das mais de 30 identidades criadas pela Rush Digital.';
 function boardb(name,tag,file){return {name:name,tag:tag,desc:'Identidade visual completa, criada na Rush Digital.',facts:[],credit:'Projeto Rush Digital',slides:[{src:'images/'+file,alt:'Identidade visual de '+name+', '+tag,cap:name}]}}
 function brand(name,tag,file,alt){return {name:name,tag:tag,desc:BR,facts:[],credit:'Projeto Rush Digital',slides:[{src:'images/'+file,alt:alt,cover:true}]}}
-var EXPO=['expodireto-1-src.jpg|Estande da Rodoplast na Expodireto, com pórtico vermelho em curva','expodireto-2-src.jpg|Banner da linha náutica com a assinatura #SomosÁgua','expodireto-3-src.jpg|Banner da linha agro com a assinatura #SomosTerra','expodireto-4-src.jpg|Visitantes observando o barco exposto','expodireto-6-src.jpg|Atendimento no balcão','expodireto-7-src.jpg|Totem com o R da Rodoplast','expodireto-8-src.jpg|Painel do balcão com o R da marca','expodireto-9-src.jpg|Visitante tocando o barco da linha náutica','expodireto-10-src.jpg|Visitantes testando refrigeradores portáteis','expodireto-11-src.jpg|Campanha antes da feira','expodireto-12-src.jpg|Render do projeto','expodireto-13-src.jpg|Planta técnica do estande'].map(function(s){var a=s.split('|');return {src:'images/'+a[0],alt:a[1],cap:a[1]}});
+var EXPO=['expodireto-1-src.jpg|Estande da Rodoplast na Expodireto, com pórtico vermelho em curva','expodireto-2-src.jpg|Banner da linha náutica com a assinatura #SomosÁgua','expodireto-3-src.jpg|Banner da linha agro com a assinatura #SomosTerra','expodireto-4-src.jpg|Visitantes observando o barco exposto','expodireto-6-src.jpg|Atendimento no balcão','expodireto-7-src.jpg|Totem com o R da Rodoplast','expodireto-8-src.jpg|Painel do balcão com o R da marca','expodireto-9-src.jpg|Visitante tocando o barco da linha náutica','expodireto-10-src.jpg|Visitantes testando refrigeradores portáteis','expodireto-11-src.jpg|Campanha antes da feira','expodireto-12-src.jpg|Render do projeto','expodireto-13-src.jpg|Planta técnica do estande'].map(function(s){var a=s.split('|');return {src:'images/'+a[0],alt:a[1],cap:a[1],contain:/-1[23]-src/.test(a[0])}});
 var SECTIONS=[
  {id:'destaque',eyebrow:'Em destaque',wm:'Letti',intro:'Filme feito quase todo com inteligência artificial.',works:[
   {name:'Estúdio Letti, 10 anos',tag:'Filme com IA · 2026',desc:'Filme comemorativo dos 10 anos do Estúdio Letti, consultoria de engenharia em desempenho e certificação de edifícios. Conduzi o projeto do roteiro à montagem final. Quase todas as cenas foram geradas com IA e apenas uma não é IA. Narração, trilha, textos e marca entram na edição, para que nada de letra ou logo dependa da IA.',
    facts:[['Cliente','Estúdio Letti'],['Vídeo com IA','Seedance 2.5 (via Higgsfield) e Kling'],['Narração','Marcos Verza'],['Trilha','Envato Elements, adaptada na edição'],['Roteiro e edição','Lucas Roveda']],
    video:{src:'videos/filme-10-anos-estudio-letti.mp4',poster:'videos/filme-10-anos-estudio-letti-capa.jpg'}}]},
- {id:'design',eyebrow:'01 Design',wm:'Design',intro:'Onde a ideia ganha forma.',works:[
+ {id:'design',full:true,cover:true,side:true,eyebrow:'01 Design',wm:'Design',intro:'Onde a ideia ganha forma.',works:[
   {name:'Expodireto Cotrijal 2025',tag:'Estande e comunicação',desc:'Estande e comunicação da Rodoplast na feira, em Não-Me-Toque (RS).',
    facts:[['Objetivo','Mostrar ao público do agro que a Rodoplast vai além do transporte.'],['Ideia','Dois universos com a mesma assinatura: #SomosÁgua para a linha náutica e #SomosTerra para a linha agro. A curva vermelha da estrutura retoma a curva do R da marca.'],['Entrega','Conceito e layout do estande, banners, balcão, totem e campanha de divulgação. Projeto da equipe de marketing sob minha coordenação, com a estrutura executada por empresa parceira.']],
    credit:'Fotos e vídeo: Maicon Maciel. Projeto técnico e montagem: Mezzari Estandes.',slides:EXPO},
   {name:'CJ Spoiler New Axor',tag:'Post em carrossel',desc:'Carrossel de lançamento para as redes da Rodoplast.',
    facts:[['Ideia','A primeira tela anuncia a peça, o caminhão compatível e o código. A segunda mostra a peça instalada e os dados técnicos: material, processo e fixação.'],['Entrega','Carrossel de duas telas no padrão visual dos lançamentos.']],credit:'Rodoplast',
-   slides:[{src:'images/spoiler-new-axor-1-lancamento.jpg',alt:'Tela 1: lançamento do CJ Spoiler compatível com Mercedes-Benz New Axor 2025 em diante, código 014043',cap:'Tela 1 de 2'},{src:'images/spoiler-new-axor-2-detalhes.jpg',alt:'Tela 2: detalhes com a peça instalada, material ABS, termoformagem e suportes com pintura epóxi preta',cap:'Tela 2 de 2'}]}]},
+   slides:[{contain:true,src:'images/spoiler-new-axor-1-lancamento.jpg',alt:'Tela 1: lançamento do CJ Spoiler compatível com Mercedes-Benz New Axor 2025 em diante, código 014043',cap:'Tela 1 de 2'},{contain:true,src:'images/spoiler-new-axor-2-detalhes.jpg',alt:'Tela 2: detalhes com a peça instalada, material ABS, termoformagem e suportes com pintura epóxi preta',cap:'Tela 2 de 2'}]}]},
  {id:'marca',full:true,eyebrow:'02 Marca',wm:'Marca',intro:'Onde ela ganha nome e identidade.',works:[
   boardb('Gisa Caieron','Advocacia','id-gisa-caieron-id.jpg'),
   boardb('Marjórie Minuzzo','Advocacia e consultoria jurídica','id-marjorie-minuzzo.jpg'),
@@ -209,7 +209,7 @@ var SECTIONS=[
 var host=document.getElementById('secs');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 SECTIONS.forEach(function(S){
-  var sec=document.createElement('section');sec.className='sec'+(S.full?' full':'');sec.id=S.id;sec.setAttribute('aria-label',S.eyebrow);
+  var sec=document.createElement('section');sec.className='sec'+(S.full?' full':'')+(S.cover?' cover':'')+(S.side?' side':'');sec.id=S.id;sec.setAttribute('aria-label',S.eyebrow);
   sec.innerHTML='<div class="wm" aria-hidden="true">'+esc(S.wm)+'</div><div class="left"><div class="eyebrow">'+esc(S.eyebrow)+'</div><p class="intro">'+esc(S.intro)+'</p><div class="work"></div></div><div class="stage" aria-live="polite"></div><div class="picker" role="tablist"></div>';
   host.appendChild(sec);
   var work=sec.querySelector('.work'),stage=sec.querySelector('.stage'),pick=sec.querySelector('.picker'),cur=-1,slide=0;
@@ -219,7 +219,7 @@ SECTIONS.forEach(function(S){
     var n=w.slides.length;
     function paint(){
       var s=w.slides[slide];stage.innerHTML='';
-      stage.style.setProperty('--bgimg','url('+s.src+')');var im=document.createElement('img');im.src=s.src;im.alt=s.alt;if(s.cover)im.className='cover';stage.appendChild(im);
+      stage.style.setProperty('--bgimg','url('+s.src+')');var im=document.createElement('img');im.src=s.src;im.alt=s.alt;if(s.cover)im.className='cover';if(s.contain)im.className='contain';stage.appendChild(im);
       if(n>1){
         var c=document.createElement('div');c.className='cap';c.textContent=(slide+1)+' / '+n+(s.cap&&w.slides.length<=2?'':'');stage.appendChild(c);
         var a=document.createElement('div');a.className='arrows';
