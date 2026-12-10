@@ -30,6 +30,7 @@ header nav a.on{color:#fff;border-bottom-color:var(--amber)}
 #inicio{position:relative;min-height:100svh;padding-top:56px;display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:2px;background:#000}
 #inicio .col{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3vw,40px);text-decoration:none;min-height:60vh}
 #inicio .col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.55);transition:filter .5s,transform .8s}
+#inicio .col img.mont{filter:grayscale(.55) brightness(.8)}
 #inicio .col:hover img,#inicio .col:focus-visible img{filter:grayscale(0) brightness(.85);transform:scale(1.04)}
 #inicio .col::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0) 55%)}
 #inicio .col>*:not(img){position:relative;z-index:2}
@@ -139,7 +140,7 @@ footer{padding:20px;text-align:center;font-size:12px;color:var(--dim)}
     <p><strong>Lucas Roveda, designer e coordenador de marketing.</strong> Crio marcas, campanhas, estandes e vídeos pensando no que eles precisam vender.</p>
   </div>
   <a class="col" href="#design"><img src="images/expodireto-1-src.jpg" alt="" loading="eager"><div class="n"><b>01</b> Design</div><div class="d">Estandes, campanhas e peças para as redes.</div><span class="go">Ver trabalhos →</span></a>
-  <a class="col" href="#marca"><img src="images/marca-gisa-caieron.jpg" alt="" loading="eager"><div class="n"><b>02</b> Marca</div><div class="d">Identidades visuais criadas na Rush Digital.</div><span class="go">Ver trabalhos →</span></a>
+  <a class="col" href="#marca"><img class="mont" src="images/marcas-montagem.jpg" alt="" loading="eager"><div class="n"><b>02</b> Marca</div><div class="d">Identidades visuais criadas na Rush Digital.</div><span class="go">Ver trabalhos →</span></a>
   <a class="col" href="#mercado"><img src="images/lancamentos-montagem-capa.jpg" alt="" loading="eager"><div class="n"><b>03</b> Mercado</div><div class="d">Lançamentos em vídeo, do teaser ao Reels.</div><span class="go">Ver trabalhos →</span></a>
 </section>
 <div id="secs"></div>
