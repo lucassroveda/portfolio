@@ -83,6 +83,26 @@ header nav a.on{color:#fff;border-bottom-color:var(--amber)}
 #contato h2{font-family:var(--display);font-weight:900;font-size:clamp(40px,6vw,86px);line-height:.9;text-transform:uppercase;margin:0 0 18px}
 #contato a{display:inline-block;margin:6px 10px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--amber);padding-bottom:4px}
 footer{padding:20px;text-align:center;font-size:12px;color:var(--dim)}
+
+/* secao em tela cheia (Marca) */
+.sec.full{display:block;padding:0;position:relative}
+.sec.full .wm{display:none}
+.sec.full .stage{position:absolute;inset:0;min-height:0;height:auto;background:#000;z-index:1}
+.sec.full .stage::before{content:"";position:absolute;inset:-6%;background:var(--bgimg) center/cover;filter:blur(36px) brightness(.42) saturate(1.1)}
+.sec.full .stage img{position:relative;width:100%;height:auto;max-height:100%;object-fit:contain;background:transparent}
+.sec.full .stage .arrows{bottom:76px}
+.sec.full .stage .cap{display:none}
+.sec.full .left{position:absolute;left:0;right:0;top:56px;z-index:3;padding:18px clamp(16px,4vw,56px) 60px;background:linear-gradient(to bottom,rgba(0,0,0,.82),rgba(0,0,0,0));max-height:none;overflow:visible;pointer-events:none}
+.sec.full .left .intro{display:none}
+.sec.full .eyebrow{font-size:16px}
+.sec.full .work{margin-top:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.sec.full .work .tag{margin:0;order:2}
+.sec.full .work h3{margin:0;font-size:clamp(30px,3.6vw,50px);order:1}
+.sec.full .work p{margin:0;order:3;flex-basis:100%;max-width:46em;font-size:14px;color:rgba(255,255,255,.75)}
+.sec.full .work .credit{display:none}
+.sec.full .picker{position:absolute;left:clamp(16px,4vw,56px);right:clamp(16px,4vw,56px);bottom:0;z-index:3;padding:36px 0 20px;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0));overflow-x:auto;scrollbar-width:none}
+.sec.full .picker::-webkit-scrollbar{display:none}
+.sec.full .picker button{flex:0 0 auto;padding-right:20px}
 @media (min-width:901px){
   .sec:not(#sobre){height:100svh;min-height:560px}
   .sec:not(#sobre) .stage{min-height:0;height:100%}
@@ -162,7 +182,7 @@ var SECTIONS=[
   {name:'CJ Spoiler New Axor',tag:'Post em carrossel',desc:'Carrossel de lançamento para as redes da Rodoplast.',
    facts:[['Ideia','A primeira tela anuncia a peça, o caminhão compatível e o código. A segunda mostra a peça instalada e os dados técnicos: material, processo e fixação.'],['Entrega','Carrossel de duas telas no padrão visual dos lançamentos.']],credit:'Rodoplast',
    slides:[{src:'images/spoiler-new-axor-1-lancamento.jpg',alt:'Tela 1: lançamento do CJ Spoiler compatível com Mercedes-Benz New Axor 2025 em diante, código 014043',cap:'Tela 1 de 2'},{src:'images/spoiler-new-axor-2-detalhes.jpg',alt:'Tela 2: detalhes com a peça instalada, material ABS, termoformagem e suportes com pintura epóxi preta',cap:'Tela 2 de 2'}]}]},
- {id:'marca',eyebrow:'02 Marca',wm:'Marca',intro:'Onde ela ganha nome e identidade.',works:[
+ {id:'marca',full:true,eyebrow:'02 Marca',wm:'Marca',intro:'Onde ela ganha nome e identidade.',works:[
   boardb('Gisa Caieron','Advocacia','id-gisa-caieron-id.jpg'),
   boardb('Marjórie Minuzzo','Advocacia e consultoria jurídica','id-marjorie-minuzzo.jpg'),
   boardb('Caroline Machado','Ginecologia e obstetrícia','id-caroline-machado.jpg'),
@@ -189,7 +209,7 @@ var SECTIONS=[
 var host=document.getElementById('secs');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 SECTIONS.forEach(function(S){
-  var sec=document.createElement('section');sec.className='sec';sec.id=S.id;sec.setAttribute('aria-label',S.eyebrow);
+  var sec=document.createElement('section');sec.className='sec'+(S.full?' full':'');sec.id=S.id;sec.setAttribute('aria-label',S.eyebrow);
   sec.innerHTML='<div class="wm" aria-hidden="true">'+esc(S.wm)+'</div><div class="left"><div class="eyebrow">'+esc(S.eyebrow)+'</div><p class="intro">'+esc(S.intro)+'</p><div class="work"></div></div><div class="stage" aria-live="polite"></div><div class="picker" role="tablist"></div>';
   host.appendChild(sec);
   var work=sec.querySelector('.work'),stage=sec.querySelector('.stage'),pick=sec.querySelector('.picker'),cur=-1,slide=0;
@@ -199,7 +219,7 @@ SECTIONS.forEach(function(S){
     var n=w.slides.length;
     function paint(){
       var s=w.slides[slide];stage.innerHTML='';
-      var im=document.createElement('img');im.src=s.src;im.alt=s.alt;if(s.cover)im.className='cover';stage.appendChild(im);
+      stage.style.setProperty('--bgimg','url('+s.src+')');var im=document.createElement('img');im.src=s.src;im.alt=s.alt;if(s.cover)im.className='cover';stage.appendChild(im);
       if(n>1){
         var c=document.createElement('div');c.className='cap';c.textContent=(slide+1)+' / '+n+(s.cap&&w.slides.length<=2?'':'');stage.appendChild(c);
         var a=document.createElement('div');a.className='arrows';
