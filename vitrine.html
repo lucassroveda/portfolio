@@ -83,6 +83,12 @@ header nav a.on{color:#fff;border-bottom-color:var(--amber)}
 #contato h2{font-family:var(--display);font-weight:900;font-size:clamp(40px,6vw,86px);line-height:.9;text-transform:uppercase;margin:0 0 18px}
 #contato a{display:inline-block;margin:6px 10px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--amber);padding-bottom:4px}
 footer{padding:20px;text-align:center;font-size:12px;color:var(--dim)}
+@media (min-width:901px){
+  .sec:not(#sobre){height:100svh;min-height:560px}
+  .sec:not(#sobre) .stage{min-height:0;height:100%}
+  .sec:not(#sobre) .left{max-height:100%;overflow-y:auto;scrollbar-width:thin;padding-right:6px}
+  .sec:not(#sobre){grid-template-rows:minmax(0,1fr) auto}
+}
 @media (max-width:900px){
   #inicio{grid-template-columns:1fr;grid-auto-rows:minmax(34svh,auto)}
   #inicio .col{min-height:34svh}
